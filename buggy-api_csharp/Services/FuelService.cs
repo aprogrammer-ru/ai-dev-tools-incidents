@@ -1,0 +1,22 @@
+namespace buggy_api_csharp.Services;
+
+public static class FuelService
+{
+    public static int CalculateFuel(int mass)
+    {
+        // РИСК БАГА: для малых значений массы результат может быть отрицательным; может потребоваться отсечение до нуля.
+        return (mass / 3) - 2;
+    }
+
+    public static int CalculateFuelRecursive(int mass)
+    {
+        var fuel = CalculateFuel(mass);
+        var total = fuel + CalculateFuelRecursive(fuel);
+        return total;
+    }
+
+    public static int CalculateTotalFuel(int mass, bool recursive = false)
+    {
+        return recursive ? CalculateFuelRecursive(mass) : CalculateFuel(mass);
+    }
+}
